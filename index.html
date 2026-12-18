@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Portfolio cá nhân của Lương Bảo Ngọc - 12C1</title>
+    <style>
+        :root {
+            --primary: #1d4ed8;
+            --primary-dark: #1e40af;
+            --accent: #7c3aed;
+            --accent-dark: #6d28d9;
+            --dark-bar: #0f172a;
+            --bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --text: #1e293b;
+            --muted: #475569;
+            --border: #dbeafe;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); line-height: 1.65; }
+
+        header {
+            background: var(--dark-bar);
+            color: #ffffff;
+            padding: 14px 6%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+        }
+        .brand { font-size: 1.15rem; font-weight: 800; color: #93c5fd; line-height: 1.15; }
+        nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+        nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 4px 6px;
+            border-radius: 6px;
+        }
+        nav a:hover { color: #93c5fd; background: rgba(255, 255, 255, 0.08); }
+        .sound-btn {
+            background: rgba(124, 58, 237, 0.24);
+            color: #ddd6fe;
+            border: 1px solid #a78bfa;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .sound-btn.active { background: var(--accent); color: #ffffff; }
+
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #1d4ed8 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 52px 20px 54px;
+        }
+        .avatar-circle {
+            width: 156px;
+            height: 156px;
+            border-radius: 50%;
+            background: #eff6ff;
+            margin: 0 auto 18px;
+            border: 4px solid #93c5fd;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45);
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+        .hero h1 { font-size: 2.1rem; line-height: 1.25; margin-bottom: 14px; font-weight: 800; }
+        .hero p { max-width: 680px; margin: 0 auto 22px; color: #dbeafe; font-size: 1.03rem; }
+        .highlight-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+        .h-tag {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(147, 197, 253, 0.55);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+        .hero-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px; }
+        .btn-main {
+            background: var(--accent);
+            color: #ffffff;
+            border: 2px solid #c4b5fd;
+            padding: 13px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-decoration: none;
+            min-width: 240px;
+            text-align: center;
+        }
+        .btn-main:hover { background: var(--accent-dark); }
+        .btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 11px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            text-decoration: none;
+            min-width: 240px;
+            text-align: center;
+        }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
+        .social-row { display: flex; justify-content: center; gap: 12px; font-size: 0.9rem; font-weight: 700; flex-wrap: wrap; }
+        .social-row span { background: rgba(15, 23, 42, 0.42); padding: 6px 12px; border-radius: 8px; }
+
+        section { padding: 48px 6%; }
+        .intro-box { text-align: center; max-width: 740px; margin: 0 auto; }
+        .intro-box h2 { color: var(--primary); font-size: 1.95rem; margin-bottom: 16px; font-weight: 800; }
+        .intro-box p { color: var(--muted); margin-bottom: 16px; font-size: 1rem; }
+        .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 20px 0 14px; text-align: left; }
+        .info-item { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; }
+        .info-item.dream-card { background: #f5f3ff; border-color: #ddd6fe; }
+        .info-item strong { display: block; color: var(--primary-dark); font-size: 0.98rem; margin-bottom: 4px; }
+        .info-item.dream-card strong { color: #4c1d95; }
+        .info-item span { color: var(--muted); font-size: 0.92rem; }
+
+        .skills-wrap { background: var(--soft-bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .section-heading {
+            text-align: center;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 28px;
+        }
+        .section-heading::after {
+            content: "";
+            display: block;
+            width: 86px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .skill-item { margin-bottom: 20px; }
+        .skill-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; color: #0f172a; }
+        .skill-percent { color: var(--primary-dark); font-weight: 800; }
+        .progress-track { width: 100%; height: 14px; background: #dbeafe; border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #1d4ed8, #7c3aed); border-radius: 999px; }
+
+        .career-box {
+            margin-top: 28px;
+            background: #eff6ff;
+            border-radius: 14px;
+            padding: 26px 20px;
+            text-align: center;
+            border: 1px solid #93c5fd;
+        }
+        .career-box h3 { font-size: 1.4rem; font-weight: 800; color: #1e3a8a; margin-bottom: 12px; }
+        .career-box p { color: var(--muted); font-size: 0.98rem; max-width: 680px; margin: 0 auto; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+        .project-card {
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+            border: 1px solid var(--border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .project-card h4 { font-size: 1.15rem; color: #0f172a; }
+        .tech-line { color: var(--primary-dark); font-weight: 700; font-size: 0.9rem; }
+        .project-card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+        .btn-music-link {
+            display: inline-block;
+            width: fit-content;
+            background: #f5f3ff;
+            color: #5b21b6;
+            border: 1.5px solid #a78bfa;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+        .btn-music-link:hover { background: #ede9fe; color: #4c1d95; }
+
+        footer { background: var(--dark-bar); color: #ffffff; text-align: center; padding: 26px 16px; margin-top: 20px; }
+        footer .sub { color: #93c5fd; font-size: 0.86rem; margin-top: 6px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">Bảo Ngọc<br><span style="font-size:0.82rem;color:#93c5fd;">12C1</span></div>
+        <nav>
+            <a href="#about" onclick="playClickSound()">Về bản thân</a>
+            <a href="#skills" onclick="playClickSound()">Kỹ năng</a>
+            <a href="#projects" onclick="playClickSound()">Dự án</a>
+            <a href="#contact" onclick="playClickSound()">Liên hệ</a>
+            <button type="button" class="sound-btn" id="soundToggle" onclick="toggleMusic()">♪ Nhạc: Tắt</button>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="avatar-circle" onclick="playChimeSound()">
+            <img id="avatarImg" src="./IMG_2079.jpeg?v=52" alt="Ảnh đại diện của Lương Bảo Ngọc">
+        </div>
+        <h1>Xin chào, tôi là Lương Bảo Ngọc</h1>
+        <p>Học sinh lớp 12C1 | Mang trong mình ước mơ Công an, sở thích Âm nhạc và yêu thích hai môn Toán, Hóa.</p>
+        <div class="highlight-tags">
+            <span class="h-tag">🛡️ Ước mơ: Công an</span>
+            <span class="h-tag">📐 🧪 Môn yêu thích: Toán, Hóa</span>
+            <span class="h-tag">🎵 Sở thích: Âm nhạc</span>
+        </div>
+        <div class="hero-actions">
+            <a class="btn-main" href="#projects" onclick="playChimeSound()">XEM DỰ ÁN CỦA TÔI</a>
+            <a class="btn-outline" href="#contact" onclick="playClickSound()">LIÊN HỆ NGAY</a>
+        </div>
+        <div class="social-row">
+            <span>🎓 Lớp 12C1</span>
+            <span>🛡️ Nghề Công an</span>
+            <span>📐 Toán • 🧪 Hóa • 🎵 Âm nhạc</span>
+            <span>✉️ caovn0282@gmail.com</span>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="intro-box">
+            <h2>Về bản thân</h2>
+            <p>Tôi là học sinh lớp 12C1 với ước mơ trở thành chiến sĩ Công an, yêu thích môn Toán và Hóa, đồng thời có sở thích nghe và cảm nhận Âm nhạc để cân bằng cuộc sống.</p>
+            <div class="info-cards">
+                <div class="info-item dream-card">
+                    <strong>🛡️ Ước mơ: Công an</strong>
+                    <span>Hướng tới bản lĩnh vững vàng, kỷ luật cao, tinh thần trách nhiệm và phụng sự cộng đồng.</span>
+                </div>
+                <div class="info-item">
+                    <strong>📐 🧪 Môn yêu thích: Toán, Hóa</strong>
+                    <span>Yêu thích tư duy logic, phân tích chặt chẽ của môn Toán và tính ứng dụng, thực nghiệm của môn Hóa.</span>
+                </div>
+                <div class="info-item">
+                    <strong>🎵 Sở thích: Âm nhạc</strong>
+                    <span>Thư giãn, giữ tinh thần lạc quan và tiếp thêm năng lượng tích cực qua những giai điệu yêu thích.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-wrap">
+        <h2 class="section-heading">Kỹ năng &amp; Định hướng</h2>
+        <div class="skill-item">
+            <div class="skill-top"><span>Môn Toán &amp; Tư duy logic</span><span class="skill-percent">93%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:93%;"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-top"><span>Môn Hóa &amp; Phân tích thực tế</span><span class="skill-percent">91%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:91%;"></div></div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-top"><span>Kỷ luật, đồng đội &amp; Âm nhạc</span><span class="skill-percent">90%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:90%;"></div></div>
+        </div>
+        <div class="career-box">
+            <h3>MỤC TIÊU NGHỀ NGHIỆP — ƯỚC MƠ CÔNG AN</h3>
+            <p>Học tập tốt năm lớp 12C1, phát huy thế mạnh Toán và Hóa, rèn luyện thể lực và tính kỷ luật để hướng tới ngành Công an.</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-heading">Dự án tiêu biểu</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h4>Rèn luyện ước mơ Công an</h4>
+                <div class="tech-line">Kỷ luật • Thể lực • Trách nhiệm</div>
+                <p>Lập kế hoạch rèn luyện sức khỏe, thói quen đúng giờ và tìm hiểu nghề nghiệp.</p>
+            </div>
+            <div class="project-card">
+                <h4>Chuyên đề Toán &amp; Hóa 12</h4>
+                <div class="tech-line">Tự học • Giải đề</div>
+                <p>Tổng hợp công thức trọng tâm và dạng bài luyện tập cho kỳ thi tốt nghiệp.</p>
+            </div>
+            <div class="project-card">
+                <h4>Góc Âm nhạc thư giãn</h4>
+                <div class="tech-line">Playlist cá nhân</div>
+                <p>Danh sách nhạc yêu thích giúp thư giãn sau giờ học.</p>
+                <a class="btn-music-link" href="https://www.youtube.com/results?search_query=nhac+hay+chill" target="_blank" rel="noopener noreferrer" onclick="playChimeSound()">♪ MỞ LINK NHẠC ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p><strong>Lương Bảo Ngọc</strong> • Lớp 12C1 (2026 - 2027)</p>
+        <p class="sub">Email: caovn0282@gmail.com | Ước mơ: Công an • Môn yêu thích: Toán, Hóa • Sở thích: Âm nhạc</p>
+    </footer>
+
+    <script>
+        let audioCtx = null, musicTimer = null, isMusicOn = false, noteStep = 0;
+        function getAudioContext() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+        function playTone(freq, duration, volume, type) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            gain.gain.setValueAtTime(volume || 0.04, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + duration + 0.02);
+        }
+        function playClickSound() {
+            playTone(660, 0.11, 0.05, 'triangle');
+            setTimeout(() => playTone(880, 0.12, 0.04, 'triangle'), 65);
+        }
+        function playChimeSound() {
+            playTone(587.33, 0.14, 0.05, 'sine');
+            setTimeout(() => playTone(783.99, 0.16, 0.045, 'sine'), 80);
+        }
+        function toggleMusic() {
+            const btn = document.getElementById('soundToggle');
+            const notes = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25];
+            isMusicOn = !isMusicOn;
+            if (isMusicOn) {
+                playChimeSound();
+                btn.textContent = '♪ Nhạc: Bật';
+                btn.classList.add('active');
+                musicTimer = setInterval(() => {
+                    playTone(notes[noteStep % notes.length], 0.35, 0.032, 'sine');
+                    noteStep++;
+                }, 480);
+            } else {
+                clearInterval(musicTimer);
+                musicTimer = null;
+                btn.textContent = '♪ Nhạc: Tắt';
+                btn.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
