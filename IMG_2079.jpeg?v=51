@@ -114,6 +114,14 @@
             height: 100%;
             display: none;
         }
+            const names = [
+    './IMG_2079.jpeg?v=51',
+    './avatar.jpg?v=51',
+    './avatar.jpeg?v=51',
+    './avatar.png?v=51',
+    './IMG_2079.jpg?v=51'
+];
+        }
         .avatar-circle.fallback img {
             display: none;
         }
